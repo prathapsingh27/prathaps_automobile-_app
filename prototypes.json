@@ -1,0 +1,617 @@
+[
+  {
+    "id": "line-follower",
+    "name": "Line Following Robot",
+    "category": "Robot",
+    "level": "Beginner",
+    "time": "3-4 hours",
+    "cost": "$20-35",
+    "shape": "rover",
+    "color": "#22d3ee",
+    "summary": "A two-wheel robot that uses infrared sensors to detect a black line on a white floor and steer itself along the track. It is the classic first project for learning sensors, motor control and feedback.",
+    "learn": [
+      "Reading digital/analog sensors",
+      "Driving DC motors with an H-bridge",
+      "Proportional (P) line-following control"
+    ],
+    "parts": [
+      {
+        "name": "Arduino Uno / Nano",
+        "qty": 1,
+        "note": "Main controller"
+      },
+      {
+        "name": "L298N or TB6612 motor driver",
+        "qty": 1,
+        "note": "TB6612 is more efficient"
+      },
+      {
+        "name": "DC gear motors (3-6V) with wheels",
+        "qty": 2,
+        "note": "~200 rpm is a good speed"
+      },
+      {
+        "name": "IR reflectance sensor array (5-channel)",
+        "qty": 1,
+        "note": "TCRT5000 based"
+      },
+      {
+        "name": "Ball caster wheel",
+        "qty": 1,
+        "note": "Front support"
+      },
+      {
+        "name": "18650 cells + holder (2S)",
+        "qty": 1,
+        "note": "7.4V supply"
+      },
+      {
+        "name": "Chassis plate (acrylic/3D-printed)",
+        "qty": 1,
+        "note": "~15 x 10 cm"
+      },
+      {
+        "name": "Jumper wires, M3 screws",
+        "qty": 1,
+        "note": "Assorted"
+      }
+    ],
+    "tools": [
+      "Screwdriver set",
+      "Soldering iron",
+      "Multimeter",
+      "Laptop with Arduino IDE"
+    ],
+    "steps": [
+      {
+        "title": "Assemble the chassis",
+        "detail": "Mount the two gear motors on the rear underside of the plate with their brackets and press the wheels onto the shafts. Fix the ball caster at the front so the plate sits level. Place the battery holder on top, close to the wheel axis, so the weight presses on the driven wheels.",
+        "tip": "Level chassis = straighter driving."
+      },
+      {
+        "title": "Mount the sensor array",
+        "detail": "Fix the IR array at the front, 3-5 mm above the floor and about 5 cm ahead of the wheels. The sensors must face down and be perfectly parallel to the ground.",
+        "tip": "Too high and the sensors cannot tell black from white."
+      },
+      {
+        "title": "Wire the motor driver",
+        "detail": "Connect motor A/B outputs to the two motors and the battery +/- to the driver power input. Link driver IN1-IN4 and ENA/ENB to Arduino PWM-capable pins (e.g. 5,6,9,10). Join all grounds together.",
+        "tip": "Always connect a common ground between Arduino, driver and battery."
+      },
+      {
+        "title": "Wire the sensors and power",
+        "detail": "Connect sensor VCC/GND to the Arduino 5V/GND and each sensor output to an analog pin (A0-A4). Power the Arduino from the battery through the VIN pin or a 5V regulator.",
+        "tip": "Check polarity twice before powering on."
+      },
+      {
+        "title": "Test motors and sensors separately",
+        "detail": "Upload a sketch that spins each motor forward/back, then one that prints sensor values over Serial. Note readings on white vs black and calculate a threshold halfway between them.",
+        "tip": "Fix wiring problems now - they are far harder to find later."
+      },
+      {
+        "title": "Write the control logic",
+        "detail": "Compute a weighted position from the sensors (e.g. -2,-1,0,1,2). Error = position. Set left speed = base - Kp*error and right speed = base + Kp*error and constrain both to 0-255. Start with Kp = 20 and a base speed of 120.",
+        "tip": "Tune Kp first, then add Kd (derivative) to remove wobbling."
+      },
+      {
+        "title": "Build a track and tune",
+        "detail": "Make a track with 2 cm black electrical tape on white board, using gentle curves first. Increase speed gradually and tune Kp/Kd until the robot follows smoothly.",
+        "tip": "Record each tuning attempt in a table."
+      }
+    ],
+    "safety": [
+      "Use a fuse or switch on the battery lead",
+      "Never short Li-ion cells",
+      "Keep fingers away from wheels when powered"
+    ]
+  },
+  {
+    "id": "obstacle-avoider",
+    "name": "Obstacle Avoiding Robot",
+    "category": "Robot",
+    "level": "Beginner",
+    "time": "4-5 hours",
+    "cost": "$25-40",
+    "shape": "rover",
+    "color": "#a78bfa",
+    "summary": "A mobile robot with an ultrasonic sensor on a servo that scans its surroundings, measures distances and turns toward the clearest path.",
+    "learn": [
+      "How ultrasonic ranging works (time of flight)",
+      "Servo control",
+      "Simple decision-making state machines"
+    ],
+    "parts": [
+      {
+        "name": "Arduino Uno",
+        "qty": 1,
+        "note": "Controller"
+      },
+      {
+        "name": "L298N motor driver",
+        "qty": 1,
+        "note": ""
+      },
+      {
+        "name": "HC-SR04 ultrasonic sensor",
+        "qty": 1,
+        "note": "Works 2-400 cm"
+      },
+      {
+        "name": "SG90 micro servo",
+        "qty": 1,
+        "note": "Sensor scanner"
+      },
+      {
+        "name": "DC gear motors + wheels",
+        "qty": 2,
+        "note": ""
+      },
+      {
+        "name": "Caster wheel",
+        "qty": 1,
+        "note": ""
+      },
+      {
+        "name": "Battery pack 7.4V",
+        "qty": 1,
+        "note": ""
+      },
+      {
+        "name": "Chassis kit",
+        "qty": 1,
+        "note": ""
+      }
+    ],
+    "tools": [
+      "Screwdriver",
+      "Hot glue gun",
+      "Multimeter",
+      "Arduino IDE"
+    ],
+    "steps": [
+      {
+        "title": "Build the base",
+        "detail": "Attach motors, wheels and caster to the chassis as in any 2-wheel drive robot. Keep the battery low and central.",
+        "tip": "Cable-tie wires so they cannot reach the wheels."
+      },
+      {
+        "title": "Make the scanning head",
+        "detail": "Glue the HC-SR04 onto the servo horn and fix the servo at the front-centre of the chassis. The sensor should be able to sweep 0-180 degrees without hitting anything.",
+        "tip": "Centre the servo to 90 degrees before attaching the horn."
+      },
+      {
+        "title": "Wire everything",
+        "detail": "Servo signal to D3, ultrasonic TRIG to D7 and ECHO to D8, motor driver inputs to D5, D6, D9, D10. Power the servo from 5V (a separate regulator is better than the Arduino pin).",
+        "tip": "Servo jitter usually means a weak 5V supply."
+      },
+      {
+        "title": "Measure distance",
+        "detail": "Send a 10 microsecond pulse on TRIG, time the ECHO pulse with pulseIn(), and compute distance (cm) = duration x 0.0343 / 2. Print values and verify with a ruler.",
+        "tip": "Take 3 readings and use the median to remove noise."
+      },
+      {
+        "title": "Program the behaviour",
+        "detail": "Drive forward while distance > 25 cm. Otherwise stop, sweep the servo to left (150) and right (30), measure both, and turn toward the larger distance. If both are under 15 cm, reverse and rotate 180 degrees.",
+        "tip": "Use millis() instead of delay() for smoother scanning."
+      },
+      {
+        "title": "Test and improve",
+        "detail": "Run the robot in a cardboard maze. Adjust turn durations, speed and thresholds. Add a second sensor on the side for wall following as an extension.",
+        "tip": "Soft, large obstacles reflect sound better than fabric or foam."
+      }
+    ],
+    "safety": [
+      "Do not run the robot on a table edge",
+      "Disconnect battery when wiring",
+      "Hot glue gun gets very hot"
+    ]
+  },
+  {
+    "id": "robotic-arm",
+    "name": "4-DOF Robotic Arm",
+    "category": "Robot",
+    "level": "Intermediate",
+    "time": "8-10 hours",
+    "cost": "$40-70",
+    "shape": "arm",
+    "color": "#f59e0b",
+    "summary": "A desk-sized robotic arm with a base, shoulder, elbow and gripper driven by servos. Students learn kinematics and how to move a tool to a position in space.",
+    "learn": [
+      "Forward and inverse kinematics (2-link)",
+      "Servo calibration",
+      "Smooth motion and trajectory planning"
+    ],
+    "parts": [
+      {
+        "name": "Arduino Mega / Uno + servo shield",
+        "qty": 1,
+        "note": "PCA9685 driver is recommended"
+      },
+      {
+        "name": "MG996R servos",
+        "qty": 3,
+        "note": "Base, shoulder, elbow"
+      },
+      {
+        "name": "SG90/MG90S servo",
+        "qty": 1,
+        "note": "Gripper"
+      },
+      {
+        "name": "Arm frame (3D-printed or acrylic)",
+        "qty": 1,
+        "note": "Many free designs online"
+      },
+      {
+        "name": "5V 5A power supply",
+        "qty": 1,
+        "note": "Do NOT power servos from USB"
+      },
+      {
+        "name": "Potentiometers (optional)",
+        "qty": 4,
+        "note": "Manual teaching mode"
+      }
+    ],
+    "tools": [
+      "3D printer or laser cutter",
+      "Allen keys",
+      "Multimeter",
+      "Arduino IDE"
+    ],
+    "steps": [
+      {
+        "title": "Print/cut and prepare the parts",
+        "detail": "Produce the base, two links and gripper parts. Remove supports, test-fit each servo and enlarge holes with a drill if needed.",
+        "tip": "Print links with 40% infill for strength."
+      },
+      {
+        "title": "Calibrate servos before assembly",
+        "detail": "Run a sketch that sets every servo to 90 degrees, then mount the horns so the arm is in a known neutral pose (links straight up and forward).",
+        "tip": "Skipping calibration is the #1 cause of off-target arms."
+      },
+      {
+        "title": "Assemble base and links",
+        "detail": "Fix the base servo in the rotating platform, attach the shoulder servo and link 1, then the elbow servo and link 2. Fasten with screws, not only horn glue.",
+        "tip": "Add a thrust bearing under the base for smooth rotation."
+      },
+      {
+        "title": "Fit the gripper",
+        "detail": "Mount the gripper servo at the end of link 2 and verify that it opens and closes fully without stalling against the plastic.",
+        "tip": "Set software limits so it never pushes beyond the mechanical stop."
+      },
+      {
+        "title": "Wire power and signal",
+        "detail": "Connect the 5V supply to the servo shield V+ and join its ground with the Arduino. Plug each servo into its channel and label them.",
+        "tip": "Add a 1000 uF capacitor across the power rails."
+      },
+      {
+        "title": "Learn the kinematics",
+        "detail": "For a 2-link arm with lengths L1 and L2 reaching point (x,y): cos(elbow) = (x^2+y^2-L1^2-L2^2)/(2*L1*L2) and shoulder = atan2(y,x) - atan2(L2*sin(elbow), L1+L2*cos(elbow)). Convert radians to servo degrees and send them.",
+        "tip": "Test with 3 known positions before attempting a path."
+      },
+      {
+        "title": "Smooth the motion",
+        "detail": "Move servos in small increments (1 degree every 15 ms) instead of jumping. Store waypoints in an array to create a pick-and-place routine.",
+        "tip": "Easing the first and last 10 steps makes motion look professional."
+      },
+      {
+        "title": "Pick and place demo",
+        "detail": "Place a small foam block at a marked spot. Program the arm to grab it, lift, rotate 90 degrees and release it into a box.",
+        "tip": "Add a button to start and a second one as an emergency stop."
+      }
+    ],
+    "safety": [
+      "Keep hands clear while the arm moves",
+      "Add an emergency stop switch in the power line",
+      "Do not exceed the servo torque rating"
+    ]
+  },
+  {
+    "id": "self-balancing",
+    "name": "Self-Balancing Robot",
+    "category": "Robot",
+    "level": "Advanced",
+    "time": "10-14 hours",
+    "cost": "$45-80",
+    "shape": "balancer",
+    "color": "#34d399",
+    "summary": "An inverted-pendulum robot that stays upright on two wheels by reading an IMU and driving the motors to counter any tilt, using a PID controller.",
+    "learn": [
+      "IMU sensor fusion (complementary filter)",
+      "PID control theory",
+      "Inverted pendulum dynamics"
+    ],
+    "parts": [
+      {
+        "name": "Arduino Nano / ESP32",
+        "qty": 1,
+        "note": "ESP32 gives higher loop rate"
+      },
+      {
+        "name": "MPU6050 IMU",
+        "qty": 1,
+        "note": "Accelerometer + gyroscope"
+      },
+      {
+        "name": "TB6612FNG motor driver",
+        "qty": 1,
+        "note": ""
+      },
+      {
+        "name": "N20 or 37GA gear motors with encoders",
+        "qty": 2,
+        "note": "Encoders are optional"
+      },
+      {
+        "name": "Wheels 65-80 mm",
+        "qty": 2,
+        "note": "Larger wheels = easier balance"
+      },
+      {
+        "name": "3-layer chassis (acrylic)",
+        "qty": 1,
+        "note": "Stack with standoffs"
+      },
+      {
+        "name": "Li-ion 2S pack",
+        "qty": 1,
+        "note": ""
+      }
+    ],
+    "tools": [
+      "Soldering iron",
+      "Multimeter",
+      "Screwdrivers",
+      "Arduino IDE + serial plotter"
+    ],
+    "steps": [
+      {
+        "title": "Build a tall three-layer chassis",
+        "detail": "Stack three plates with 5 cm standoffs. Put the heavy battery on the TOP layer: a high centre of mass makes balancing easier.",
+        "tip": "Check the robot is symmetrical left to right."
+      },
+      {
+        "title": "Install motors and wheels",
+        "detail": "Fix the two motors at the bottom plate and press wheels on firmly. Wheel slip will ruin balancing.",
+        "tip": "Use rubber tyres for more grip."
+      },
+      {
+        "title": "Mount the IMU",
+        "detail": "Fix the MPU6050 flat on the middle plate close to the wheel axis, aligned with the robot's tilt axis. Connect SDA/SCL, 3.3V/5V and GND.",
+        "tip": "Vibration is noise: use foam tape under the IMU."
+      },
+      {
+        "title": "Read the tilt angle",
+        "detail": "Read accel and gyro data and combine with a complementary filter: angle = 0.98*(angle + gyro*dt) + 0.02*accel_angle. Print the angle and check it reads 0 when upright.",
+        "tip": "Calibrate gyro offset by averaging 500 readings at rest."
+      },
+      {
+        "title": "Implement the PID loop",
+        "detail": "Run a loop at 200 Hz: error = target_angle - angle; output = Kp*error + Ki*integral + Kd*gyro_rate. Send the output as motor PWM (sign = direction).",
+        "tip": "Start with Ki = 0 and Kd = 0."
+      },
+      {
+        "title": "Tune the controller",
+        "detail": "Raise Kp until the robot oscillates quickly, back off by 40%. Add Kd to damp oscillation, then a small Ki to remove drift. Hold the robot with a string while tuning.",
+        "tip": "Change one parameter at a time and write results down."
+      },
+      {
+        "title": "Add stability extras",
+        "detail": "Add a dead-zone compensation for the motors, a fall-detect cutoff (>40 degrees) and optionally a Bluetooth remote for driving.",
+        "tip": "Cut motor power when it has fallen to protect the driver."
+      },
+      {
+        "title": "Test on different surfaces",
+        "detail": "Check balance on smooth floor, carpet and a gentle slope; re-tune where needed.",
+        "tip": "A higher wheel-to-body mass ratio helps on slopes."
+      }
+    ],
+    "safety": [
+      "Fast spinning wheels can pinch fingers",
+      "Use a power switch you can reach quickly",
+      "Fully balance-tune with the robot restrained"
+    ]
+  },
+  {
+    "id": "bt-rc-car",
+    "name": "Smartphone Bluetooth RC Car",
+    "category": "Automobile",
+    "level": "Beginner",
+    "time": "4-6 hours",
+    "cost": "$25-45",
+    "shape": "car",
+    "color": "#f43f5e",
+    "summary": "A four-wheel car prototype with steering-less differential drive controlled from a phone app over Bluetooth, with LED headlights and a horn.",
+    "learn": [
+      "Bluetooth serial communication",
+      "Motor speed control with PWM",
+      "Basic vehicle electronics and wiring"
+    ],
+    "parts": [
+      {
+        "name": "Arduino Uno",
+        "qty": 1,
+        "note": ""
+      },
+      {
+        "name": "HC-05 / HC-06 Bluetooth module",
+        "qty": 1,
+        "note": "or ESP32 with Bluetooth"
+      },
+      {
+        "name": "L298N motor driver",
+        "qty": 1,
+        "note": ""
+      },
+      {
+        "name": "TT gear motors + wheels",
+        "qty": 4,
+        "note": "Wire left pair and right pair in parallel"
+      },
+      {
+        "name": "4-wheel car chassis",
+        "qty": 1,
+        "note": ""
+      },
+      {
+        "name": "LEDs + 220 ohm resistors",
+        "qty": 2,
+        "note": "Headlights"
+      },
+      {
+        "name": "Buzzer",
+        "qty": 1,
+        "note": "Horn"
+      },
+      {
+        "name": "Battery pack 7.4V",
+        "qty": 1,
+        "note": ""
+      }
+    ],
+    "tools": [
+      "Screwdriver",
+      "Soldering iron",
+      "Smartphone with a Bluetooth terminal app"
+    ],
+    "steps": [
+      {
+        "title": "Assemble the chassis",
+        "detail": "Mount the four motors and wheels. Solder two wires on each motor and add 0.1 uF capacitors across the terminals to reduce electrical noise.",
+        "tip": "Wire the two left motors together and the two right motors together."
+      },
+      {
+        "title": "Fit the electronics",
+        "detail": "Place the motor driver and Arduino on the chassis using standoffs. Keep the battery low in the middle for good stability.",
+        "tip": "Keep the Bluetooth module away from motor wires."
+      },
+      {
+        "title": "Connect the motor driver",
+        "detail": "Left motors to OUT1/2, right motors to OUT3/4, battery to 12V pin and GND, Arduino GND to driver GND. Control pins to D5-D8 and enable pins to PWM pins D9/D10.",
+        "tip": "Remove the 5V jumper if supply is above 12V."
+      },
+      {
+        "title": "Connect Bluetooth",
+        "detail": "Link HC-05 TX to Arduino RX through a voltage divider (RX of module is 3.3V) and HC-05 RX to Arduino TX. Pair the phone with the module (default PIN 1234 or 0000).",
+        "tip": "Disconnect TX/RX while uploading the sketch."
+      },
+      {
+        "title": "Program commands",
+        "detail": "Read single characters from Serial: F forward, B back, L left, R right, S stop, 0-9 speed, W lights on, V horn. Map each to motor pin patterns and analogWrite speed.",
+        "tip": "Add a 1-second failsafe: stop if no command arrives."
+      },
+      {
+        "title": "Test and drive",
+        "detail": "Drive on a smooth floor, adjust motor balance (add an offset to the weaker side) and test the lights and horn. Mount the body shell to complete the prototype.",
+        "tip": "Use fresh batteries for consistent speed."
+      }
+    ],
+    "safety": [
+      "Disconnect the battery while wiring",
+      "Do not exceed driver voltage rating",
+      "Test with wheels lifted first"
+    ]
+  },
+  {
+    "id": "solar-car",
+    "name": "Mini Solar-Powered Car",
+    "category": "Automobile",
+    "level": "Intermediate",
+    "time": "6-8 hours",
+    "cost": "$30-55",
+    "shape": "car",
+    "color": "#facc15",
+    "summary": "A lightweight prototype vehicle powered by a small solar panel with a supercapacitor/battery buffer. Students study energy conversion, efficiency and aerodynamics.",
+    "learn": [
+      "Solar energy conversion and MPPT basics",
+      "Efficiency, friction and weight trade-offs",
+      "Measuring power with a voltage/current sensor"
+    ],
+    "parts": [
+      {
+        "name": "5-6V 1-2W solar panel",
+        "qty": 1,
+        "note": ""
+      },
+      {
+        "name": "Supercapacitor 5.5V 1F or small NiMH pack",
+        "qty": 1,
+        "note": "Energy buffer"
+      },
+      {
+        "name": "Low-power DC motor (1.5-3V)",
+        "qty": 1,
+        "note": "Choose a high-efficiency one"
+      },
+      {
+        "name": "Schottky diode",
+        "qty": 1,
+        "note": "Prevents reverse current"
+      },
+      {
+        "name": "INA219 current sensor + Arduino Nano",
+        "qty": 1,
+        "note": "For measuring energy"
+      },
+      {
+        "name": "Lightweight chassis (foam board/3D print)",
+        "qty": 1,
+        "note": ""
+      },
+      {
+        "name": "Gears or rubber-band drive",
+        "qty": 1,
+        "note": "Reduce speed, raise torque"
+      },
+      {
+        "name": "Wheels + axles with bearings",
+        "qty": 4,
+        "note": "Low friction"
+      }
+    ],
+    "tools": [
+      "Hobby knife",
+      "Soldering iron",
+      "Multimeter",
+      "Bright lamp / sunlight"
+    ],
+    "steps": [
+      {
+        "title": "Design a light, low-drag body",
+        "detail": "Cut or print a narrow body, keeping weight under 250 g. Place the panel flat on the roof, angled slightly toward the sun if possible.",
+        "tip": "Every extra 50 g reduces range noticeably."
+      },
+      {
+        "title": "Build a low-friction drivetrain",
+        "detail": "Use smooth axles through bearings or plastic straws, one gear stage reducing the motor speed 3:1 to 5:1, and check the wheels spin freely for several seconds.",
+        "tip": "Align the axles - misalignment wastes energy."
+      },
+      {
+        "title": "Wire the power path",
+        "detail": "Panel -> Schottky diode -> supercapacitor -> switch -> motor. Add the INA219 in series to measure current and voltage.",
+        "tip": "Never connect a capacitor with reversed polarity."
+      },
+      {
+        "title": "Charge and test",
+        "detail": "Place the car under a lamp or sun. Measure the open-circuit voltage and current of the panel, and watch the capacitor charge. Record the time to full charge.",
+        "tip": "Use a lamp at a fixed distance to compare designs fairly."
+      },
+      {
+        "title": "Log performance",
+        "detail": "Use the Nano to log voltage and current every second. Compute power = V x I and energy = sum(P x dt) delivered to the motor.",
+        "tip": "Plot the data in a spreadsheet."
+      },
+      {
+        "title": "Optimize",
+        "detail": "Try reducing weight, changing the gear ratio and adding a front fairing. Run each test 3 times and compare distance per charge.",
+        "tip": "Change only one thing between tests."
+      }
+    ],
+    "safety": [
+      "Hot lamps can burn - keep distance",
+      "Supercaps hold charge: discharge before touching leads",
+      "Use eye protection when cutting materials"
+    ]
+  }
+]
